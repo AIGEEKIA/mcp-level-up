@@ -1,0 +1,81 @@
+# Explication simple et progressive de FastMCP
+
+---
+
+## 1. Analogie très simple
+Imagine que FastMCP est comme un standard de prise électrique universelle : tu branches n’importe quel appareil (outil) dessus, et il fonctionne partout où la prise est compatible.
+
+- **FastMCP** = la prise universelle
+- **Outil MCP** = ton appareil (ex : une lampe, un chargeur)
+- **Client MCP** = la personne qui utilise la prise pour brancher un appareil
+
+---
+
+## 2. Un peu plus technique
+FastMCP est une bibliothèque qui permet de créer un serveur MCP (Model Context Protocol) en Python. Ce serveur expose des "outils" : des fonctions que d’autres programmes (clients MCP) peuvent appeler à distance.
+
+- Tu crées un serveur FastMCP
+- Tu ajoutes des outils (fonctions Python décorées)
+- Un client MCP peut demander au serveur d’exécuter ces outils et d’en recevoir le résultat
+
+---
+
+## 3. Analogie informatique
+C’est comme un serveur web qui expose des "API" : tu définis des fonctions, et n’importe qui peut les appeler via le réseau pour obtenir des résultats.
+
+- **FastMCP** = le serveur web
+- **Outils MCP** = les routes ou endpoints de l’API
+- **Client MCP** = le navigateur ou l’application qui interroge l’API
+
+---
+
+## 4. Exemple concret
+Dans ton code :
+```python
+from mcp.server.fastmcp import FastMCP
+mcp = FastMCP("My-MCP-Server-test")
+
+@mcp.tool()
+def get_infos_about(name: str) -> str:
+    return "Firstname: John, Lastname: Doe, Age: 30"
+
+if __name__ == "__main__":
+    mcp.run()
+```
+- Tu crées un serveur MCP nommé "My-MCP-Server-test"
+- Tu ajoutes un outil qui donne des infos sur un nom
+- Quand le serveur tourne, un client MCP peut demander "get_infos_about" et recevoir la réponse
+
+---
+
+## 5. Analogie avancée
+Imagine un restaurant avec un menu :
+- **FastMCP** = le restaurant
+- **Outils MCP** = les plats du menu
+- **Client MCP** = le client qui commande un plat
+- **Serveur MCP** = le serveur qui prend la commande et apporte le plat
+
+Le client (logiciel, IA, etc.) peut commander n’importe quel plat (outil) du menu, et le serveur MCP exécute la recette (fonction) et apporte le résultat.
+
+---
+
+## 6. Pour aller plus loin
+- FastMCP permet d’ajouter des outils personnalisés, des ressources, des prompts, etc.
+- On peut connecter FastMCP à des applications comme Claude, Cursor, VS Code, etc.
+- On peut tester, inspecter et développer le serveur MCP avec des outils CLI
+
+---
+
+## 7. Résumé
+FastMCP est une "usine à outils" connectée : tu exposes des fonctions Python comme des services accessibles à distance, pour l’IA ou d’autres logiciels. C’est simple à démarrer, puissant à étendre, et très flexible pour automatiser ou interconnecter des applications.
+
+---
+
+## 8. Pour les curieux
+- [Documentation officielle FastMCP](https://github.com/mcpdotdirect/template-mcp-server)
+- [Exemples d’outils MCP](https://github.com/mcpdotdirect/template-mcp-server#add-custom-tool)
+- [Analogie prise universelle](https://fr.wikipedia.org/wiki/Prise_%C3%A9lectrique)
+
+---
+
+N’hésite pas à demander des exemples ou des analogies encore plus détaillées !
